@@ -1,0 +1,71 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix cim:   <https://cim.example.org/CIM#> .
+@prefix eu:    <https://cim.example.org/eu#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+# A simplified, self-contained SHACL file inspired by the structure of the
+# ENTSO-E CGMES Equipment profile constraints. It contains shapes whose target
+# classes live in two different namespaces (cim: and eu:) so that Program 1 has
+# to split the output into two aspects.
+
+cim:SubstationShape
+    a sh:NodeShape ;
+    sh:targetClass cim:Substation ;
+    sh:name "Substation" ;
+    sh:description "A collection of equipment for purposes other than generation or utilization." ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:name "name" ;
+        sh:description "The name is any free human readable and possibly non unique text naming the object." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cim:Substation.Region ;
+        sh:name "Region" ;
+        sh:description "The SubGeographicalRegion containing the substation." ;
+        sh:class cim:SubGeographicalRegion ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] .
+
+cim:VoltageLevelShape
+    a sh:NodeShape ;
+    sh:targetClass cim:VoltageLevel ;
+    sh:name "VoltageLevel" ;
+    sh:description "A collection of equipment at one common system voltage forming a switchgear." ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cim:VoltageLevel.highVoltageLimit ;
+        sh:name "highVoltageLimit" ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cim:VoltageLevel.Substation ;
+        sh:class cim:Substation ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] .
+
+eu:EnumeratedValueShape
+    a sh:NodeShape ;
+    sh:targetClass eu:EnumeratedValue ;
+    sh:name "EnumeratedValue" ;
+    sh:description "A value taken from a controlled vocabulary." ;
+    sh:property [
+        sh:path eu:EnumeratedValue.kind ;
+        sh:name "kind" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "active" "reactive" "apparent" ) ;
+    ] .

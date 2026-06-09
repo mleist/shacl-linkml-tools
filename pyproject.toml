@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shacl-linkml-tools"
+version = "0.0.5"
+description = "Convert between SHACL constraints and human-readable LinkML schemas."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Markus Leist" }]
+keywords = ["shacl", "linkml", "rdf", "schema", "conversion"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: BSD License",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "linkml>=1.8",
+    "linkml-runtime>=1.8",
+    "rdflib>=7.0",
+    "click>=8.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/mleist/shacl-linkml-tools"
+Repository = "https://github.com/mleist/shacl-linkml-tools"
+
+[project.scripts]
+shacl2linkml = "shacl_linkml_tools.cli_shacl2linkml:main"
+linkml2shacl = "shacl_linkml_tools.cli_linkml2shacl:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# A pragmatic default set: pyflakes (F), pycodestyle errors/warnings (E, W),
+# isort (I), pyupgrade (UP), flake8-bugbear (B).
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may use module-level constants and longer literals freely.
+"tests/*" = ["E501"]
